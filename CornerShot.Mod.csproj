@@ -9,8 +9,22 @@
     <RootNamespace>CornerShot</RootNamespace>
     <GenerateDependencyFile>false</GenerateDependencyFile>
     <ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
   </PropertyGroup>
-  <ItemGroup>
+  <!--
+    The game-dependent parts of this project (references to MelonLoader, Harmony, Il2CppInterop
+    and the game's Il2Cpp assemblies, plus the mod sources) are skipped unless OperatorDir is set.
+    Without OperatorDir (for example on Railway) only an empty placeholder assembly is built so
+    that restore, build and publish succeed. The real mod must be built locally with
+    -p:OperatorDir="<path to OPERATOR install>".
+  -->
+  <ItemGroup Condition="'$(OperatorDir)' == ''">
+    <Compile Include="Placeholder.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(OperatorDir)' != ''">
+    <Compile Include="**/*.cs" Exclude="Placeholder.cs;bin/**;obj/**;out/**" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(OperatorDir)' != ''">
     <Reference Include="$(OperatorDir)\MelonLoader\net6\MelonLoader.dll" Private="false" />
     <Reference Include="$(OperatorDir)\MelonLoader\net6\0Harmony.dll" Private="false" />
     <Reference Include="$(OperatorDir)\MelonLoader\net6\Il2CppInterop.Runtime.dll" Private="false" />

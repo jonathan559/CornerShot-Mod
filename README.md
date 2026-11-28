@@ -18,6 +18,8 @@ Requires .NET 6 SDK and a local OPERATOR installation with MelonLoader. Build fr
 dotnet build -c Release -p:OperatorDir="C:\Program Files (x86)\Steam\steamapps\common\OPERATOR"
 ```
 
+Railway is not a build target. Without `OperatorDir`, the game-dependent references and sources are skipped and only an empty placeholder assembly is produced.
+
 Copy `bin/Release/net6.0/CornerShot.Mod.dll` to OPERATOR's `Mods` folder. Close the game before replacing a loaded DLL.
 
 ## Phone page
